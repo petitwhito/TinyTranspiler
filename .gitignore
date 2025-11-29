@@ -205,3 +205,8 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+uv.lock
+regression.joblib
+model_code.c
+app_model

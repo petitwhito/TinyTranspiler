@@ -1,0 +1,19 @@
+[project]
+name = "tinytranspiler"
+version = "0.1.0"
+description = "Transpiler of Scikit-learn models to C for embedded"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas",
+    "scikit-learn",
+    "joblib",
+    "numpy",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tinyml"]
