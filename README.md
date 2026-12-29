@@ -29,8 +29,7 @@ This tool loads trained models saved via `joblib` and generates a corresponding 
 │   ├── linear.py              # Linear regression code generation
 │   ├── logistic.py            # Logistic regression code generation
 │   └── tree.py                # Decision tree code generation
-├── pyproject.toml             # Project configuration
-└── requirements.txt           # Python dependencies
+└── pyproject.toml             # Project configuration and Python dependencies
 ```
 
 ## Installation
@@ -41,8 +40,8 @@ This project uses `uv` for dependency management. Make sure you have `uv` instal
 # Install dependencies and create virtual environment
 uv sync
 
-# Or if you prefer pip
-pip install -r requirements.txt
+# Or if you prefer pip (dependencies are declared in pyproject.toml)
+pip install .
 ```
 
 ## Usage
