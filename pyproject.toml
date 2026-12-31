@@ -4,11 +4,19 @@ version = "0.1.0"
 description = "Transpiler of Scikit-learn models to C for embedded"
 readme = "README.md"
 requires-python = ">=3.10"
+# Runtime dependencies of the tinyml package itself: only tree.py
+# imports numpy (linear.py/logistic.py are pure Python).
 dependencies = [
+    "numpy",
+]
+
+# Only the training/transpilation scripts need these:
+#   pip install ".[train]"
+[project.optional-dependencies]
+train = [
     "pandas",
     "scikit-learn",
     "joblib",
-    "numpy",
 ]
 
 [build-system]
@@ -17,3 +25,8 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["tinyml"]
+
+# Keep the documented uv workflow unchanged: `uv sync` and
+# `uv run train_model.py` still install the training stack.
+[tool.uv]
+default-extras = ["train"]
